@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Menu, Send } from "lucide-react";
+import { Menu } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ModeToggle } from "@/components/mode-toggle";
+import { CrestIcon } from "@/components/icons/MedievalIcons";
 import {
   Sheet,
   SheetContent,
@@ -17,59 +17,72 @@ import {
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
-  const brandInitial =
-    portfolioConfig.personal.name.split(" ").at(-1)?.charAt(0) ??
-    portfolioConfig.personal.name.charAt(0);
+  const [scrolled, setScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    /* Outer wrapper: fixed, full-width, centered, pointer-events-none to allow clicks on page behind padding area */
-    <div className="fixed inset-x-0 top-0 z-50 flex justify-center border-b border-border bg-background/95 px-4 backdrop-blur-sm sm:px-6">
-      <header className="pointer-events-auto flex w-full max-w-6xl items-center justify-between py-3">
-        {/* Brand / Logo */}
+    <div
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 flex justify-center transition-all duration-300",
+        scrolled
+          ? "border-b border-border bg-background/95 backdrop-blur-sm"
+          : "bg-gradient-to-b from-background/80 to-transparent"
+      )}
+    >
+      <header className="flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+        {/* Brand — heraldic crest mark */}
         <Link
           href="#hero"
-          className="group flex items-center gap-2 text-base font-semibold text-foreground transition-colors hover:text-primary"
+          aria-label="Back to top"
+          className="group flex items-center gap-3 text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
         >
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold shadow-sm transition-transform group-hover:scale-105">
-            {brandInitial}
+          <span
+            aria-hidden="true"
+            className="flex size-8 items-center justify-center border border-primary/35 bg-background/60 text-primary transition-all duration-300 group-hover:border-primary group-hover:shadow-[0_0_16px_-4px_rgba(166,139,91,0.4)]"
+          >
+            <CrestIcon className="size-4" />
           </span>
-          <span className="font-heading font-bold text-foreground">
-            {portfolioConfig.personal.name}
+          <span className="hidden font-heading text-xs font-semibold uppercase tracking-[0.18em] text-foreground/85 transition-colors group-hover:text-primary sm:block">
+            {portfolioConfig.personal.nickname}
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav
-          aria-label="Điều hướng chính"
-          className="hidden md:flex md:items-center md:gap-1 lg:gap-2"
-        >
+        <nav aria-label="Main navigation" className="hidden md:flex md:items-center md:gap-2">
           {portfolioConfig.navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="group relative px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
             >
-              {item.label}
+              <span>{item.label}</span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-3 bottom-0 h-px origin-left scale-x-0 bg-primary/70 transition-transform duration-300 group-hover:scale-x-100"
+              />
             </Link>
           ))}
         </nav>
 
-        {/* Right actions: Theme toggle, CTA, Mobile Menu */}
-        <div className="flex items-center gap-2">
-          <ModeToggle />
-
+        {/* Right actions */}
+        <div className="flex items-center gap-3">
           <Link
             href="#contact"
             className={cn(
-              buttonVariants({ size: "sm" }),
-              "hidden sm:inline-flex gap-1.5",
+              buttonVariants({ size: "sm", variant: "outline" }),
+              "hidden h-8 gap-2 rounded-none border-primary/35 font-mono text-xs uppercase tracking-widest text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground sm:inline-flex"
             )}
           >
-            <Send className="size-3.5" />
-            <span>Liên hệ</span>
+            Send a Raven
           </Link>
 
-          {/* Mobile Menu Drawer via Sheet */}
+          {/* Mobile Menu Drawer */}
           <div className="md:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger
@@ -77,46 +90,47 @@ export default function Navbar() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="Mở menu điều hướng"
+                    aria-label="Open navigation menu"
+                    className="text-muted-foreground hover:text-foreground"
                   >
                     <Menu className="size-5" />
                   </Button>
                 }
               />
-              <SheetContent side="right" className="flex flex-col gap-6 p-6">
+              <SheetContent
+                side="right"
+                className="flex flex-col gap-6 border-border bg-background p-6"
+              >
                 <SheetHeader className="text-left">
-                  <SheetTitle className="flex items-center gap-2">
-                    <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground font-bold text-sm">
-                      {brandInitial}
-                    </span>
-                    <span>{portfolioConfig.personal.name}</span>
+                  <SheetTitle className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-primary">
+                    <CrestIcon className="size-4" />
+                    <span>Navigation</span>
                   </SheetTitle>
                 </SheetHeader>
 
-                <div className="flex flex-col gap-3 py-2">
+                <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
                   {portfolioConfig.navItems.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setIsOpen(false)}
-                      className="rounded-lg px-3 py-2 text-base font-medium text-foreground transition-colors hover:bg-muted"
+                      className="border-b border-border py-4 font-heading text-lg font-medium text-foreground transition-colors hover:text-primary"
                     >
                       {item.label}
                     </Link>
                   ))}
-                </div>
+                </nav>
 
-                <div className="mt-auto flex flex-col gap-3 border-t border-border pt-4">
+                <div className="mt-auto border-t border-border pt-6">
                   <Link
                     href="#contact"
                     onClick={() => setIsOpen(false)}
                     className={cn(
                       buttonVariants(),
-                      "w-full justify-center gap-2",
+                      "w-full justify-center rounded-none border-primary/30 font-mono text-xs uppercase tracking-widest"
                     )}
                   >
-                    <Send className="size-4" />
-                    <span>Liên hệ ngay</span>
+                    Send a Raven
                   </Link>
                 </div>
               </SheetContent>
