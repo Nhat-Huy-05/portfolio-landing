@@ -172,7 +172,7 @@ export default function HeroAtmosphere() {
           priority
           sizes="100vw"
           quality={85}
-          className="object-cover object-[72%_center] sm:object-center"
+          className="object-cover object-[80%_center] sm:object-[72%_center] lg:object-center"
         />
       </div>
 

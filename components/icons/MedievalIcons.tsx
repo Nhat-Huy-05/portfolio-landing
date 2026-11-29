@@ -75,6 +75,17 @@ export function QuillIcon({ className, ...props }: MedievalIconProps) {
   );
 }
 
+/** Open Tome / Chronicle book — personal story and knowledge */
+export function OpenBookIcon({ className, ...props }: MedievalIconProps) {
+  return (
+    <svg {...baseProps} className={cn("size-5", className)} {...props}>
+      <path d="M12 6.5c-2.2-1.4-5-1.8-8-1.3v12.3c3-.5 5.8-.1 8 1.3 2.2-1.4 5-1.8 8-1.3V5.2c-3-.5-5.8-.1-8 1.3z" />
+      <path d="M12 6.5v12.3" strokeOpacity="0.6" />
+      <path d="M6.5 9.2h3M6.5 12.2h2.5M14.5 9.2h3M15 12.2h2.5" strokeOpacity="0.4" />
+    </svg>
+  );
+}
+
 /** Broadsword — discipline & craft */
 export function SwordIcon({ className, ...props }: MedievalIconProps) {
   return (

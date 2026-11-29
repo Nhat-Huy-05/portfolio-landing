@@ -15,7 +15,6 @@ function ProjectImagePlaceholder({ projectName }: { projectName: string }) {
         className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-gradient-to-b from-secondary/45 via-background to-background"
         aria-label={`Screenshot placeholder for ${projectName}`}
       >
-        {/* Subtle grid pattern */}
         <div
           aria-hidden="true"
           className="absolute inset-0 opacity-[0.04]"
@@ -25,7 +24,6 @@ function ProjectImagePlaceholder({ projectName }: { projectName: string }) {
             backgroundSize: "32px 32px",
           }}
         />
-        {/* Label */}
         <div className="relative flex flex-col items-center gap-2 text-center">
           <CrestIcon className="size-8 text-primary/30 transition-colors duration-300 group-hover:text-primary/55" />
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground/70">
@@ -66,7 +64,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
   return (
     <Reveal delayMs={index * 100}>
-      <article className="grid gap-8 border-t border-border py-14 md:grid-cols-[0.9fr_1.1fr] md:gap-16 lg:gap-20">
+      <article className="grid gap-8 border border-primary/20 bg-background/82 p-6 backdrop-blur-[2px] sm:p-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12 lg:gap-16">
         {/* ── Left: project screenshot ──────────────────────────── */}
         <div className="flex flex-col gap-4">
           <ProjectMedia project={project} />
@@ -90,14 +88,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             {project.technologies.map((tech) => (
               <li
                 key={tech}
-                className="border border-border bg-card/40 px-2.5 py-1 font-mono text-[10px] text-foreground/80 transition-colors hover:border-primary/35"
+                className="border border-border bg-card/65 px-2.5 py-1 font-mono text-[10px] text-foreground/85 transition-colors hover:border-primary/40"
               >
                 {tech}
               </li>
             ))}
           </ul>
           {project.techUnverified && (
-            <p className="font-mono text-[9px] uppercase tracking-wide text-muted-foreground/50">
+            <p className="font-mono text-[9px] uppercase tracking-wide text-muted-foreground/65">
               * Technology list provided by developer, not independently verified against repository.
             </p>
           )}
@@ -108,9 +106,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {/* Number + name */}
           <p
             aria-hidden="true"
-            className="mb-3 font-mono text-xs uppercase tracking-widest text-primary"
+            className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-primary"
           >
-            Quest {ordinal}
+            <KeyIcon className="size-4 text-primary/85" />
+            <span>Quest {ordinal}</span>
           </p>
           <h3 className="font-heading text-3xl font-semibold tracking-wide text-foreground sm:text-4xl">
             {project.name}
@@ -120,25 +119,25 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </p>
 
           {/* Description */}
-          <p className="mt-6 text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
+          <p className="mt-6 text-sm leading-7 text-foreground/80 sm:text-base sm:leading-8">
             {project.description}
           </p>
 
           {/* Responsibilities */}
           {project.responsibilities && project.responsibilities.length > 0 && (
             <div className="mt-6">
-              <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground/70">
+              <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-primary/80">
                 My contributions
               </p>
               <ul className="flex flex-col gap-2">
                 {project.responsibilities.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 text-sm text-muted-foreground"
+                    className="flex items-start gap-3 text-sm text-foreground/80"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-[9px] block h-px w-4 shrink-0 bg-primary/50"
+                      className="mt-[9px] block h-px w-4 shrink-0 bg-primary/60"
                     />
                     {item}
                   </li>
@@ -155,7 +154,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit ${project.name} live site (opens in new tab)`}
-                className="group inline-flex items-center gap-2 border border-primary/35 px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                className="group inline-flex items-center gap-2 border border-primary/40 px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground"
               >
                 Visit Live Site
                 <ArrowUpRight
@@ -178,14 +177,31 @@ export default function ProjectsSection() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-20 py-24 sm:py-32"
+      className="relative scroll-mt-20 overflow-hidden py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Section header */}
+      {/* ── Full-section Ancient Archive environmental background ── */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+        <Image
+          src="/images/projects-archive.jpg"
+          alt=""
+          fill
+          loading="lazy"
+          sizes="100vw"
+          quality={85}
+          className="object-cover object-[75%_38%] sm:object-[70%_35%] lg:object-center opacity-35 sm:opacity-40 lg:opacity-45"
+        />
+        {/* Feathered top/bottom transitions into #151719 */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/30 to-background" />
+        {/* Mobile: uniform left veil; desktop: directional fade leaving right side open */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/60 to-background/20 sm:from-background/85 sm:via-background/45 sm:to-transparent lg:from-background/80 lg:via-background/35 lg:to-transparent" />
+      </div>
+
+      {/* ── Foreground content ───────────────────────────────────── */}
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <div className="mb-4">
-            <p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-primary">
-              <KeyIcon className="size-4 text-primary" />
+          <div className="mb-12 max-w-xl">
+            <p className="mb-4 flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-primary">
+              <KeyIcon className="size-5 text-primary" />
               <span>IV · Quests &amp; Accomplishments</span>
             </p>
             <h2
@@ -195,14 +211,14 @@ export default function ProjectsSection() {
               Featured{" "}
               <span className="text-primary">Work.</span>
             </h2>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">
+            <p className="mt-4 text-sm leading-7 text-foreground/85 sm:text-base">
               Real projects built with real technologies. Descriptions and technology lists reflect my direct contributions and knowledge.
             </p>
           </div>
         </Reveal>
 
-        {/* Project list */}
-        <div>
+        {/* Project list — real screenshots remain crisp and unobstructed */}
+        <div className="flex flex-col gap-10">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}

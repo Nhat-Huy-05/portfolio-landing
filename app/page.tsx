@@ -9,13 +9,13 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <KingdomDivider />
+      <KingdomDivider chapter="Chapter II" />
       <AboutSection />
-      <KingdomDivider />
+      <KingdomDivider chapter="Chapter III" />
       <SkillsSection />
-      <KingdomDivider />
+      <KingdomDivider chapter="Chapter IV" />
       <ProjectsSection />
-      <KingdomDivider />
+      <KingdomDivider chapter="Chapter V" />
       <ContactSection />
     </>
   );
