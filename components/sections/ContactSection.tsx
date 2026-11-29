@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { RavenIcon } from "@/components/icons/MedievalIcons";
 import Reveal from "@/components/motion/Reveal";
+import EmberCanvas from "@/components/motion/EmberCanvas";
 
 export default function ContactSection() {
   const { contact } = portfolioConfig;
@@ -31,12 +32,22 @@ export default function ContactSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
         {/* Directional left-to-right scrim: crisp contrast on left, open raven & beacon on right */}
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/50 sm:to-background/40 md:via-background/82 md:to-transparent" />
+        {/* Subtle distant beacon glow through fog */}
+        <div
+          className="animate-candle-breathe absolute right-[12%] top-[28%] h-40 w-40 rounded-full blur-3xl sm:h-48 sm:w-48"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(196, 151, 58, 0.16) 0%, rgba(166, 139, 91, 0.05) 50%, transparent 75%)",
+          }}
+        />
+        {/* Ambient drifting embers (desktop-only) */}
+        <EmberCanvas count={8} colorBias="beacon" prominentCap={1} />
       </div>
 
       {/* ── Foreground content (left-anchored) ───────────────────── */}
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal>
-          <div className="max-w-xl">
+        <div className="max-w-xl">
+          <Reveal>
             <p className="mb-4 flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-primary">
               <RavenIcon className="size-5 text-primary" />
               <span>V · Send a Raven</span>
@@ -70,7 +81,9 @@ export default function ContactSection() {
                 />
               </a>
             </div>
+          </Reveal>
 
+          <Reveal delayMs={100}>
             <div className="kingdom-divider my-9" role="separator" aria-hidden="true" />
 
             {/* Social links + location */}
@@ -83,7 +96,7 @@ export default function ContactSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={link.ariaLabel}
-                    className="group inline-flex items-center gap-2 border border-primary/25 bg-background/75 px-4 py-2 font-mono text-xs uppercase tracking-widest text-foreground/90 backdrop-blur-[2px] transition-colors hover:border-primary/60 hover:text-primary"
+                    className="group inline-flex items-center gap-2 border border-primary/25 bg-background/75 px-4 py-2 font-mono text-xs uppercase tracking-widest text-foreground/90 backdrop-blur-[2px] transition-[color,border-color,transform] duration-300 hover:border-primary/60 hover:text-primary active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     {link.label}
                     <ArrowUpRight
@@ -99,8 +112,8 @@ export default function ContactSection() {
                 {contact.location}
               </p>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

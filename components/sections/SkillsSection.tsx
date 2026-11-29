@@ -2,6 +2,7 @@ import Image from "next/image";
 import { portfolioConfig } from "@/config/portfolio";
 import { SkillCategoryIcon, SwordIcon } from "@/components/icons/MedievalIcons";
 import Reveal from "@/components/motion/Reveal";
+import EmberCanvas from "@/components/motion/EmberCanvas";
 
 export default function SkillsSection() {
   const { skillCategories } = portfolioConfig;
@@ -27,6 +28,8 @@ export default function SkillsSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/50 to-background sm:via-background/35" />
         {/* Soft vignette framing the vaulted chamber */}
         <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-background/70" />
+        {/* Ambient drifting embers (desktop-only) */}
+        <EmberCanvas count={10} colorBias="amber" prominentCap={2} />
       </div>
 
       {/* ── Foreground content ───────────────────────────────────── */}
@@ -52,12 +55,15 @@ export default function SkillsSection() {
         </Reveal>
 
         {/* 3-column desktop / 2-column tablet / 1-column mobile grid */}
-        <Reveal delayMs={100}>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {skillCategories.map((category, index) => (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map((category, index) => (
+            <Reveal
+              key={category.category}
+              delayMs={index * 70}
+              className="h-full"
+            >
               <article
-                key={category.category}
-                className="group flex flex-col justify-between gap-5 border border-primary/25 bg-background/82 p-6 backdrop-blur-[2px] transition-colors duration-300 hover:border-primary/50"
+                className="group flex h-full flex-col justify-between gap-5 border border-primary/25 bg-background/82 p-6 backdrop-blur-[2px] transition-colors duration-300 hover:border-primary/50"
               >
                 <div>
                   {/* Sculpted antique-metal medallion + category title */}
@@ -107,9 +113,9 @@ export default function SkillsSection() {
                   </p>
                 )}
               </article>
-            ))}
-          </div>
-        </Reveal>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

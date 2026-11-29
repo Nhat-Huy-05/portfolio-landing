@@ -7,6 +7,8 @@ interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
+  /** IntersectionObserver threshold. Defaults to 0.12 (existing behaviour). */
+  threshold?: number;
 }
 
 /**
@@ -17,6 +19,7 @@ export default function Reveal({
   children,
   className,
   delayMs = 0,
+  threshold = 0.12,
 }: RevealProps) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [visible, setVisible] = React.useState(false);
@@ -41,12 +44,12 @@ export default function Reveal({
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold, rootMargin: "0px 0px -40px 0px" }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
 
   return (
     <div

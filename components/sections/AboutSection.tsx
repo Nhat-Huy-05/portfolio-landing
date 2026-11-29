@@ -3,6 +3,7 @@ import { portfolioConfig } from "@/config/portfolio";
 import { CrestIcon, OpenBookIcon, QuillIcon } from "@/components/icons/MedievalIcons";
 import { EngravedFrame } from "@/components/ui/KingdomOrnament";
 import Reveal from "@/components/motion/Reveal";
+import EmberCanvas from "@/components/motion/EmberCanvas";
 
 /**
  * PortraitPlaceholder — Deliberately designed medieval stone-and-gold frame
@@ -72,6 +73,8 @@ export default function AboutSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
         {/* Mobile: uniform readability veil (image is lighter/shorter). Desktop: directional right scrim */}
         <div className="absolute inset-0 bg-background/60 sm:bg-background/50 lg:bg-transparent lg:bg-gradient-to-l lg:from-background/95 lg:via-background/80 lg:to-background/25" />
+        {/* Ambient drifting embers (desktop-only) */}
+        <EmberCanvas count={10} colorBias="gold" prominentCap={2} />
       </div>
 
       {/* ── Foreground content ───────────────────────────────────── */}
