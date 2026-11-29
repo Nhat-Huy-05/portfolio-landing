@@ -3,6 +3,8 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import HeroAtmosphere from "@/components/sections/HeroAtmosphere";
+import { CandleIcon, CompassIcon } from "@/components/icons/MedievalIcons";
 
 export default function HeroSection() {
   const { personal } = portfolioConfig;
@@ -10,76 +12,85 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative grid min-h-[calc(100svh-6rem)] scroll-mt-24 items-center overflow-hidden py-16 sm:py-20"
+      aria-label="Introduction"
+      className="relative flex min-h-svh flex-col overflow-hidden"
     >
-      <div className="grid w-full items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
-        <div className="animate-rise-in relative z-10 max-w-2xl">
-          <p className="mb-8 flex items-center gap-3 font-mono text-xs uppercase text-muted-foreground">
-            <span className="size-2 bg-primary" aria-hidden="true" />
-            {personal.status}
+      {/* ── Atmospheric background (castle, fog, beacon, embers) ── */}
+      <HeroAtmosphere />
+
+      {/* ── Gradient veils — preserve castle visibility while keeping text crisp ── */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/70 via-background/15 to-background"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-transparent sm:via-background/45"
+      />
+
+      {/* ── Content ──────────────────────────────────────────────── */}
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-32 sm:px-6 sm:py-40">
+        <div className="max-w-xl">
+          {/* Status with subtle candlelit hope motif */}
+          <p className="animate-rise-in mb-6 flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-primary">
+            <CandleIcon className="size-4 text-primary" />
+            <span>{personal.status}</span>
           </p>
-          <p className="mb-4 font-mono text-xs uppercase text-muted-foreground">
-            {personal.title} <span className="px-2 text-accent">/</span>{" "}
+
+          {/* Name */}
+          <h1 className="animate-rise-in animation-delay-150 font-heading text-6xl font-semibold leading-[1.0] tracking-wide text-foreground sm:text-7xl lg:text-8xl">
+            Nguyễn{" "}
+            <span className="text-primary">Huy</span>
+            <span className="text-primary">.</span>
+          </h1>
+
+          {/* Role line */}
+          <p className="animate-rise-in animation-delay-300 mt-4 font-mono text-sm uppercase tracking-widest text-foreground/75">
+            {personal.title}
+            <span className="mx-3 text-primary/60">·</span>
             {personal.location}
           </p>
-          <h1 className="font-heading text-6xl font-medium leading-[0.94] sm:text-8xl lg:text-9xl">
-            Nguyễn
-            <br />
-            <span className="font-serif italic text-accent">Huy.</span>
-          </h1>
-          <p className="mt-8 max-w-xl text-xl leading-relaxed text-foreground sm:text-2xl">
+
+          {/* Tagline */}
+          <p className="animate-rise-in animation-delay-500 mt-8 max-w-lg text-base leading-8 text-foreground/85 sm:text-lg">
             {personal.tagline}
           </p>
-          <p className="mt-4 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base">
-            {personal.shortBio}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+
+          {/* CTAs */}
+          <div className="animate-rise-in animation-delay-700 mt-10 flex flex-wrap items-center gap-5">
             <a
               href={`mailto:${personal.email}`}
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "gap-2 rounded-none px-5",
+                "group gap-2 rounded-none border border-primary/40 px-6 font-mono text-xs uppercase tracking-widest transition-all duration-300 hover:shadow-[0_0_24px_-6px_rgba(166,139,91,0.45)]"
               )}
             >
-              Bắt đầu một cuộc trò chuyện
-              <ArrowUpRight className="size-4" />
+              Start a Conversation
+              <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <Link
               href="#about"
-              className="inline-flex h-10 items-center gap-2 px-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="group inline-flex h-11 items-center gap-2 font-mono text-xs uppercase tracking-widest text-foreground/70 transition-colors hover:text-primary"
             >
-              Xem góc nhìn của tôi
-              <ArrowDown className="size-4" />
+              <span>Enter the Kingdom</span>
+              <ArrowDown className="size-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
             </Link>
           </div>
         </div>
+      </div>
 
-        <div className="animate-rise-in animation-delay-150 relative mx-auto flex min-h-[19rem] w-full max-w-md items-center justify-center sm:min-h-[25rem] lg:min-h-[32rem]">
-          <div
-            aria-hidden="true"
-            className="absolute inset-[8%] rotate-3 border border-foreground/25"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-[12%] -rotate-3 bg-primary"
-          />
-          <div className="relative flex size-full min-h-[19rem] items-center justify-center sm:min-h-[25rem] lg:min-h-[32rem]">
-            <span
-              aria-hidden="true"
-              className="select-none font-serif text-[15rem] leading-none text-foreground sm:text-[20rem]"
-            >
-              H
-            </span>
-            <span className="absolute bottom-[18%] right-[8%] max-w-36 border-l-2 border-accent pl-3 font-mono text-[10px] uppercase leading-5 text-foreground">
-              Làm rõ điều phức tạp.
-              <br />
-              Chăm chút điều nhỏ.
-            </span>
-            <span className="absolute left-[7%] top-[17%] font-mono text-[10px] uppercase text-foreground/70">
-              H / 01
-            </span>
-          </div>
-        </div>
+      {/* ── Bottom chapter indicator ─────────────────────────────── */}
+      <div
+        aria-hidden="true"
+        className="animate-fade-in animation-delay-1100 relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 pb-8 sm:px-6"
+      >
+        <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">
+          <CompassIcon className="size-3.5 text-primary/60" />
+          I · The Kingdom Awaits
+        </span>
+        <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/35 sm:block">
+          Scroll to explore
+        </span>
       </div>
     </section>
   );

@@ -1,4 +1,7 @@
+import Image from "next/image";
 import { portfolioConfig } from "@/config/portfolio";
+import { SkillCategoryIcon, SwordIcon } from "@/components/icons/MedievalIcons";
+import Reveal from "@/components/motion/Reveal";
 
 export default function SkillsSection() {
   const { skillCategories } = portfolioConfig;
@@ -6,53 +9,107 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="scroll-mt-24 border-t border-border py-20 sm:py-28"
+      aria-labelledby="skills-heading"
+      className="relative scroll-mt-20 overflow-hidden py-24 sm:py-32"
     >
-      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div>
-          <p className="mb-5 font-mono text-xs uppercase text-accent">
-            02 / Công cụ
-          </p>
-          <h2 className="max-w-sm font-heading text-4xl font-medium leading-tight sm:text-5xl">
-            Bộ đồ nghề <span className="font-serif italic">hiện tại.</span>
-          </h2>
-          <p className="mt-5 max-w-sm text-sm leading-7 text-muted-foreground">
-            Những công nghệ tôi dùng để đưa một ý tưởng web từ giao diện đến lúc
-            vận hành.
-          </p>
-        </div>
+      {/* ── Full-section Ancient Armory environmental background ─── */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+        <Image
+          src="/images/skills-armory.jpg"
+          alt=""
+          fill
+          loading="lazy"
+          sizes="100vw"
+          quality={85}
+          className="object-cover object-[50%_22%] sm:object-[50%_28%] lg:object-center opacity-35 sm:opacity-42 lg:opacity-50"
+        />
+        {/* Feathered top/bottom transitions into #151719 */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/50 to-background sm:via-background/35" />
+        {/* Soft vignette framing the vaulted chamber */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-background/70" />
+      </div>
 
-        <div className="border-t border-border">
-          {skillCategories.map((category, index) => (
-            <article
-              key={category.category}
-              className="grid gap-4 border-b border-border py-6 sm:grid-cols-[0.75fr_1.25fr] sm:gap-8"
+      {/* ── Foreground content ───────────────────────────────────── */}
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Centered chamber header */}
+        <Reveal>
+          <div className="mx-auto mb-14 max-w-xl text-center">
+            <p className="mb-4 inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-primary">
+              <SwordIcon className="size-5 text-primary" />
+              <span>III · Abilities &amp; Masteries</span>
+            </p>
+            <h2
+              id="skills-heading"
+              className="font-heading text-4xl font-semibold leading-tight tracking-wide text-foreground sm:text-5xl"
             >
-              <div>
-                <p className="mb-2 font-mono text-[10px] uppercase text-accent">
-                  0{index + 1}
-                </p>
-                <h3 className="font-medium">{category.category}</h3>
-                <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                  {category.description}
-                </p>
-              </div>
-              <ul
-                className="flex flex-wrap content-start gap-2"
-                aria-label={category.category}
+              The{" "}
+              <span className="text-primary">Arsenal.</span>
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-foreground/80 sm:text-base">
+              Technologies and tools I work with to bring web products from concept to deployment.
+            </p>
+          </div>
+        </Reveal>
+
+        {/* 3-column desktop / 2-column tablet / 1-column mobile grid */}
+        <Reveal delayMs={100}>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {skillCategories.map((category, index) => (
+              <article
+                key={category.category}
+                className="group flex flex-col justify-between gap-5 border border-primary/25 bg-background/82 p-6 backdrop-blur-[2px] transition-colors duration-300 hover:border-primary/50"
               >
-                {category.skills.map((skill) => (
-                  <li
-                    key={skill.name}
-                    className="border border-border px-2.5 py-1.5 font-mono text-xs text-foreground/80"
+                <div>
+                  {/* Sculpted antique-metal medallion + category title */}
+                  <div className="mb-5 flex items-center gap-3.5">
+                    <span
+                      aria-hidden="true"
+                      className="flex size-12 shrink-0 items-center justify-center border border-primary/35 bg-card/90 text-primary shadow-[inset_0_0_12px_rgba(166,139,91,0.12)] transition-all duration-300 group-hover:border-primary/70 group-hover:shadow-[inset_0_0_16px_rgba(166,139,91,0.22)]"
+                    >
+                      <SkillCategoryIcon category={category.category} className="size-6" />
+                    </span>
+                    <div>
+                      <p
+                        aria-hidden="true"
+                        className="font-mono text-[10px] uppercase tracking-widest text-primary/85"
+                      >
+                        0{index + 1}
+                      </p>
+                      <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-foreground">
+                        {category.category}
+                      </h3>
+                    </div>
+                  </div>
+
+                  {/* Skills */}
+                  <ul
+                    className="flex flex-wrap gap-2"
+                    aria-label={`${category.category} skills`}
                   >
-                    {skill.name}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+                    {category.skills.map((skill) => (
+                      <li
+                        key={skill.name}
+                        className={
+                          skill.highlight
+                            ? "border border-primary/40 bg-card/85 px-3 py-1.5 font-mono text-xs text-foreground transition-colors duration-200 hover:border-primary/75 hover:text-primary"
+                            : "border border-border bg-card/65 px-3 py-1.5 font-mono text-xs text-foreground/75 transition-colors duration-200 hover:border-primary/40 hover:text-foreground"
+                        }
+                      >
+                        {skill.name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {category.description && (
+                  <p className="border-t border-border/70 pt-3 text-xs leading-5 text-foreground/70">
+                    {category.description}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

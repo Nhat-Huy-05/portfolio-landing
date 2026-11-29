@@ -10,7 +10,6 @@
 !.yarn/releases
 !.yarn/versions
 
-
 # testing
 /coverage
 
@@ -23,6 +22,7 @@
 
 # misc
 .DS_Store
+Thumbs.db
 *.pem
 
 # debug
@@ -31,8 +31,31 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (keep the example file so others know which variables are needed)
 .env*
+!.env.example
+
+# secrets and keys
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+credentials.json
+service-account*.json
+firebase-adminsdk*.json
+
+# personal documents (CV drafts, scans, private notes)
+/private/
+/drafts/
+*.private.*
+
+# editor and OS files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
 
 # vercel
 .vercel

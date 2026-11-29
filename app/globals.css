@@ -4,152 +4,134 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ═══════════════════════════════════════════════════════════════
+   THE FORGOTTEN KINGDOM — Design Tokens
+   Palette: Obsidian / Dark Stone / Old Wood / Antique Gold / Parchment / Forest Mist
+   ═══════════════════════════════════════════════════════════════ */
+
 :root {
-  --card: oklch(0.99 0.006 150);
-  --card-foreground: oklch(0.18 0.025 160);
-  --popover: oklch(0.99 0.006 150);
-  --popover-foreground: oklch(0.18 0.025 160);
-  --primary: oklch(0.78 0.18 130);
-  --primary-foreground: oklch(0.19 0.025 160);
-  --secondary: oklch(0.94 0.025 48);
-  --secondary-foreground: oklch(0.24 0.025 40);
-  --muted: oklch(0.94 0.015 155);
-  --muted-foreground: oklch(0.48 0.025 160);
-  --accent: oklch(0.68 0.17 39);
-  --accent-foreground: oklch(0.99 0.006 150);
-  --destructive: oklch(0.577 0.245 27.325);
+  /* Kingdom dark palette — always-dark for this release */
+  --background:          #151719;   /* Obsidian */
+  --foreground:          #B9B0A0;   /* Parchment */
+
+  --card:                #1c1e20;
+  --card-foreground:     #B9B0A0;
+
+  --popover:             #1c1e20;
+  --popover-foreground:  #B9B0A0;
+
+  /* Antique Gold — primary accent */
+  --primary:             #A68B5B;
+  --primary-foreground:  #151719;
+
+  /* Dark Stone — secondary surface */
+  --secondary:           #292B29;
+  --secondary-foreground: #B9B0A0;
+
+  /* Muted — subdued text and surfaces */
+  --muted:               #232527;
+  --muted-foreground:    #8a8173;
+
+  /* Antique Gold accent */
+  --accent:              #A68B5B;
+  --accent-foreground:   #151719;
+
+  --destructive:         oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.86 0.018 155);
-  --input: oklch(0.86 0.018 155);
-  --ring: oklch(0.62 0.14 130);
+
+  /* Borders use subtle warm antique-gold tones */
+  --border:              rgba(166, 139, 91, 0.16);
+  --input:               rgba(166, 139, 91, 0.14);
+  --ring:                rgba(166, 139, 91, 0.45);
+
+  /* Charts — neutral */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    "Courier New", monospace;
-  --radius: 0.625rem;
-  --shadow-x: 0;
-  --shadow-y: 1px;
-  --shadow-blur: 3px;
-  --shadow-spread: 0px;
-  --shadow-opacity: 0.1;
-  --shadow-color: oklch(0 0 0);
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow-md:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
-  --shadow-lg:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
-  --shadow-xl:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-  --tracking-normal: 0em;
-  --spacing: 0.25rem;
-  --background: oklch(0.975 0.012 155);
-  --foreground: oklch(0.18 0.025 160);
+
+  /* Sidebar */
+  --sidebar:                #1a1c1e;
+  --sidebar-foreground:     #B9B0A0;
+  --sidebar-primary:        #A68B5B;
+  --sidebar-primary-foreground: #151719;
+  --sidebar-accent:         #252729;
+  --sidebar-accent-foreground: #B9B0A0;
+  --sidebar-border:         rgba(166, 139, 91, 0.12);
+  --sidebar-ring:           rgba(166, 139, 91, 0.35);
+
+  /* Radius — sharp / restrained */
+  --radius: 0.25rem;
+
+  /* Shadows */
+  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  --shadow-xs:  0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  --shadow-sm:  0 1px 3px 0px hsl(0 0% 0% / 0.35), 0 1px 2px -1px hsl(0 0% 0% / 0.35);
+  --shadow:     0 1px 3px 0px hsl(0 0% 0% / 0.35), 0 1px 2px -1px hsl(0 0% 0% / 0.35);
+  --shadow-md:  0 2px 6px 0px hsl(0 0% 0% / 0.4), 0 2px 4px -1px hsl(0 0% 0% / 0.35);
+  --shadow-lg:  0 4px 12px 0px hsl(0 0% 0% / 0.45), 0 4px 6px -1px hsl(0 0% 0% / 0.35);
+  --shadow-xl:  0 10px 20px 0px hsl(0 0% 0% / 0.5), 0 8px 10px -1px hsl(0 0% 0% / 0.35);
+  --shadow-2xl: 0 25px 50px -12px hsl(0 0% 0% / 0.6);
 }
 
+/* Kingdom palette is always dark — keep .dark identical for shadcn compatibility */
 .dark {
-  --background: oklch(0.19 0.022 165);
-  --foreground: oklch(0.95 0.012 145);
-  --card: oklch(0.23 0.024 165);
-  --card-foreground: oklch(0.95 0.012 145);
-  --popover: oklch(0.23 0.024 165);
-  --popover-foreground: oklch(0.95 0.012 145);
-  --primary: oklch(0.82 0.17 130);
-  --primary-foreground: oklch(0.19 0.025 160);
-  --secondary: oklch(0.3 0.025 45);
-  --secondary-foreground: oklch(0.95 0.012 145);
-  --muted: oklch(0.27 0.022 165);
-  --muted-foreground: oklch(0.72 0.018 155);
-  --accent: oklch(0.76 0.15 42);
-  --accent-foreground: oklch(0.19 0.025 160);
-  --destructive: oklch(0.704 0.191 22.216);
+  --background:          #151719;
+  --foreground:          #B9B0A0;
+  --card:                #1c1e20;
+  --card-foreground:     #B9B0A0;
+  --popover:             #1c1e20;
+  --popover-foreground:  #B9B0A0;
+  --primary:             #A68B5B;
+  --primary-foreground:  #151719;
+  --secondary:           #292B29;
+  --secondary-foreground: #B9B0A0;
+  --muted:               #232527;
+  --muted-foreground:    #8a8173;
+  --accent:              #A68B5B;
+  --accent-foreground:   #151719;
+  --destructive:         oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0.01 155 / 16%);
-  --input: oklch(1 0.01 155 / 18%);
-  --ring: oklch(0.78 0.15 130);
+  --border:              rgba(166, 139, 91, 0.16);
+  --input:               rgba(166, 139, 91, 0.14);
+  --ring:                rgba(166, 139, 91, 0.45);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    "Courier New", monospace;
-  --radius: 0.625rem;
-  --shadow-x: 0;
-  --shadow-y: 1px;
-  --shadow-blur: 3px;
-  --shadow-spread: 0px;
-  --shadow-opacity: 0.1;
-  --shadow-color: oklch(0 0 0);
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow-md:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
-  --shadow-lg:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
-  --shadow-xl:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  --sidebar:                #1a1c1e;
+  --sidebar-foreground:     #B9B0A0;
+  --sidebar-primary:        #A68B5B;
+  --sidebar-primary-foreground: #151719;
+  --sidebar-accent:         #252729;
+  --sidebar-accent-foreground: #B9B0A0;
+  --sidebar-border:         rgba(166, 139, 91, 0.12);
+  --sidebar-ring:           rgba(166, 139, 91, 0.35);
+  --radius: 0.25rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
+  --color-background:    var(--background);
+  --color-foreground:    var(--foreground);
+  --color-card:          var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
+  --color-popover:       var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
+  --color-primary:       var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
+  --color-secondary:     var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
+  --color-muted:         var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
+  --color-accent:        var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
+  --color-destructive:   var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-border:        var(--border);
+  --color-input:         var(--input);
+  --color-ring:          var(--ring);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -164,27 +146,24 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-serif: var(--font-serif);
+  --font-sans:    var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif:   var(--font-cinzel), 'Cinzel', Georgia, serif;
+  --font-heading: var(--font-cinzel), 'Cinzel', Georgia, serif;
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
 
   --shadow-2xs: var(--shadow-2xs);
-  --shadow-xs: var(--shadow-xs);
-  --shadow-sm: var(--shadow-sm);
-  --shadow: var(--shadow);
-  --shadow-md: var(--shadow-md);
-  --shadow-lg: var(--shadow-lg);
-  --shadow-xl: var(--shadow-xl);
+  --shadow-xs:  var(--shadow-xs);
+  --shadow-sm:  var(--shadow-sm);
+  --shadow:     var(--shadow);
+  --shadow-md:  var(--shadow-md);
+  --shadow-lg:  var(--shadow-lg);
+  --shadow-xl:  var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
-  --font-heading: var(--font-serif);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 @layer base {
@@ -199,7 +178,42 @@
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+  h1, h2, h3 {
+    font-feature-settings: "kern", "liga";
+  }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Kingdom Material & Surface Utilities
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Subtle atmospheric grain overlay for stone/manuscript texture */
+.kingdom-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Weathered stone & antique metal surface */
+.kingdom-surface {
+  background: linear-gradient(180deg, rgba(41, 43, 41, 0.35) 0%, rgba(21, 23, 25, 0.75) 100%);
+  box-shadow: inset 0 1px 0 rgba(166, 139, 91, 0.12), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Fine gold border on the left — section accent motif */
+.kingdom-rule {
+  border-left: 2px solid #A68B5B;
+  padding-left: 0.75rem;
+}
+
+/* Thin horizontal divider with gold fade */
+.kingdom-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(166, 139, 91, 0.3), transparent);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Environmental & Entrance Animations
+   ═══════════════════════════════════════════════════════════════ */
 
 @keyframes rise-in {
   from {
@@ -212,14 +226,60 @@
   }
 }
 
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fog-drift-slow {
+  0%   { transform: translate3d(-4%, 0, 0) scale(1.04); opacity: 0.32; }
+  50%  { transform: translate3d(4%, -1%, 0) scale(1.08); opacity: 0.46; }
+  100% { transform: translate3d(-4%, 0, 0) scale(1.04); opacity: 0.32; }
+}
+
+@keyframes fog-drift-reverse {
+  0%   { transform: translate3d(3%, 0, 0) scale(1.06); opacity: 0.22; }
+  50%  { transform: translate3d(-3%, 1%, 0) scale(1.02); opacity: 0.36; }
+  100% { transform: translate3d(3%, 0, 0) scale(1.06); opacity: 0.22; }
+}
+
+@keyframes candle-breathe {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50%      { opacity: 0.58; transform: scale(1.06); }
+}
+
 .animate-rise-in {
-  animation: rise-in 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.animation-delay-150 {
-  animation-delay: 150ms;
+.animate-fade-in {
+  animation: fade-in 900ms ease both;
 }
 
+.animate-fog-slow {
+  animation: fog-drift-slow 24s ease-in-out infinite;
+}
+
+.animate-fog-reverse {
+  animation: fog-drift-reverse 30s ease-in-out infinite;
+}
+
+.animate-candle-breathe {
+  animation: candle-breathe 7s ease-in-out infinite;
+}
+
+.animation-delay-100  { animation-delay: 100ms; }
+.animation-delay-150  { animation-delay: 150ms; }
+.animation-delay-200  { animation-delay: 200ms; }
+.animation-delay-300  { animation-delay: 300ms; }
+.animation-delay-500  { animation-delay: 500ms; }
+.animation-delay-700  { animation-delay: 700ms; }
+.animation-delay-900  { animation-delay: 900ms; }
+.animation-delay-1100 { animation-delay: 1100ms; }
+
+/* ═══════════════════════════════════════════════════════════════
+   Reduced-motion override
+   ═══════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

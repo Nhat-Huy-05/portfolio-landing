@@ -1,16 +1,19 @@
 # Personal Portfolio
 
-A modern personal portfolio website built with Next.js to showcase projects, skills, and contact information in a clean and professional way.
+A personal portfolio website built with Next.js to showcase my projects, skills, and contact information.
 
-## Overview
+## Sections
 
-This portfolio is designed to help visitors quickly learn about my background, view my work, and get in touch for collaborations or opportunities. The site includes a polished landing page with sections for introduction, skills, projects, and contact details.
+- **Introduction**: who I am and what I do
+- **Skills**: the technologies I work with
+- **Projects**: selected work with demo and source links
+- **Contact**: how to reach me
 
 ## Tech Stack
 
 - Next.js
-- TypeScript
 - React
+- TypeScript
 - Tailwind CSS
 
 ## Getting Started
@@ -22,6 +25,6 @@ npm run dev
 
 Then open http://localhost:3000 to view the site locally.
 
-## Purpose
+## Status
 
-This project serves as a digital resume and personal brand presence, making it easier to present my work and professional profile online.
+Work in progress. Design and content are still being developed.

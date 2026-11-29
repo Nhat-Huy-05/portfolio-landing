@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Cinzel } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -16,24 +16,31 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: `${portfolioConfig.personal.name} | ${portfolioConfig.personal.title}`,
   description: portfolioConfig.personal.tagline,
   keywords: [
     "Portfolio",
     portfolioConfig.personal.name,
-    "Full-stack Engineer",
+    "Frontend Developer",
+    "Full-stack Developer",
     "Next.js",
     "React",
     "TypeScript",
     "Tailwind CSS",
-    "shadcn/ui",
   ],
   authors: [{ name: portfolioConfig.personal.name }],
   creator: portfolioConfig.personal.name,
   openGraph: {
     type: "website",
-    locale: "vi_VN",
+    locale: "en_US",
     title: `${portfolioConfig.personal.name} | ${portfolioConfig.personal.title}`,
     description: portfolioConfig.personal.tagline,
     siteName: `${portfolioConfig.personal.name} Portfolio`,
@@ -52,19 +59,19 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="vi"
+      lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} h-full antialiased`}
     >
       <body className="flex min-h-screen flex-col bg-background font-sans text-foreground selection:bg-primary/20 selection:text-primary">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <Navbar />
-          <main className="flex-1 px-4 pt-24 sm:px-6">{children}</main>
+          <main className="flex-1 min-w-0">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>
