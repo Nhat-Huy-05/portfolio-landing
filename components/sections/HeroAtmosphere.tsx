@@ -3,14 +3,28 @@
 import * as React from "react";
 import Image from "next/image";
 
+type EmberTier = "small" | "main" | "prominent";
+
 interface Ember {
   x: number;
   y: number;
   vx: number;
   vy: number;
   radius: number;
-  alpha: number;
+  /** Base alpha for this particle's tier */
+  baseAlpha: number;
+  /** Current life position 0–1 (0 = just born, 1 = end of life → respawn) */
+  life: number;
+  /** Total life duration in frames */
+  maxLife: number;
+  /** Sine phase offset for sway */
   phase: number;
+  /** Brightness pulse phase */
+  pulsePhase: number;
+  /** Particle tier controls size, opacity, and glow */
+  tier: EmberTier;
+  /** CSS-style rgba string without the alpha component */
+  colorRgb: string;
 }
 
 /**
@@ -93,17 +107,80 @@ export default function HeroAtmosphere() {
     let height = 0;
     let embers: Ember[] = [];
 
-    const createEmbers = (w: number, h: number): Ember[] => {
-      const count = w < 768 ? 10 : 22;
-      return Array.from({ length: count }, () => ({
+    // ── Palette ─────────────────────────────────────────────────────────
+    // Weighted color stops: Antique Gold 40%, Amber 30%, Muted Orange 20%, Parchment Ash 10%
+    const PALETTE: Array<{ rgb: string; weight: number }> = [
+      { rgb: "198,162,98",  weight: 0.40 }, // Antique Gold
+      { rgb: "200,130,55",  weight: 0.30 }, // Amber
+      { rgb: "185,105,45",  weight: 0.20 }, // Muted Orange
+      { rgb: "185,172,148", weight: 0.10 }, // Parchment Ash
+    ];
+
+    function pickColor(): string {
+      const r = Math.random();
+      let acc = 0;
+      for (const stop of PALETTE) {
+        acc += stop.weight;
+        if (r < acc) return stop.rgb;
+      }
+      return PALETTE[0].rgb;
+    }
+
+    // ── Tier assignment ───────────────────────────────────────────────
+    // 50% small (1–2px), 38% main (2–3px), 12% prominent (3–4px)
+    function pickTier(): EmberTier {
+      const r = Math.random();
+      if (r < 0.50) return "small";
+      if (r < 0.88) return "main";
+      return "prominent";
+    }
+
+    function tierProps(tier: EmberTier): { radius: number; baseAlpha: number } {
+      switch (tier) {
+        case "small":     return { radius: 1.0 + Math.random() * 1.0, baseAlpha: 0.40 + Math.random() * 0.20 };
+        case "main":      return { radius: 2.0 + Math.random() * 1.0, baseAlpha: 0.55 + Math.random() * 0.20 };
+        case "prominent": return { radius: 3.0 + Math.random() * 1.0, baseAlpha: 0.65 + Math.random() * 0.20 };
+      }
+    }
+
+    // ── Life-curve envelope ───────────────────────────────────────────
+    // Fade-in over first 12%, full 12–80%, fade-out over last 20%
+    function lifeCurve(life: number): number {
+      if (life < 0.12) return life / 0.12;
+      if (life < 0.80) return 1.0;
+      return 1.0 - (life - 0.80) / 0.20;
+    }
+
+    // ── Ember creation ───────────────────────────────────────────────
+    function createEmber(w: number, h: number, randomLife = true): Ember {
+      const tier = pickTier();
+      const { radius, baseAlpha } = tierProps(tier);
+      const maxLife = 180 + Math.random() * 240; // 3–7 seconds at 60fps
+      const speedMult = tier === "prominent" ? 0.75 : 1.0;
+      return {
+        // On respawn, start at a random visible y so particles continuously
+        // populate the full canvas rather than spending ~60+ seconds below the
+        // viewport before becoming visible (the original bottom-spawn bug).
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.35) * 0.18,
-        vy: -(0.12 + Math.random() * 0.24),
-        radius: 0.8 + Math.random() * 1.4,
-        alpha: 0.18 + Math.random() * 0.36,
+        vx: (Math.random() - 0.4) * 0.22,
+        vy: -(0.18 + Math.random() * 0.28) * speedMult,
+        radius,
+        baseAlpha,
+        // randomLife=true  → random starting phase (initial population)
+        // randomLife=false → life=0, triggers fade-in at current position
+        life: randomLife ? Math.random() : 0,
+        maxLife,
         phase: Math.random() * Math.PI * 2,
-      }));
+        pulsePhase: Math.random() * Math.PI * 2,
+        tier,
+        colorRgb: pickColor(),
+      };
+    }
+
+    const createEmbers = (w: number, h: number): Ember[] => {
+      const count = w < 768 ? 10 : 28;
+      return Array.from({ length: count }, () => createEmber(w, h, true));
     };
 
     const resize = () => {
@@ -126,20 +203,47 @@ export default function HeroAtmosphere() {
         ctx.clearRect(0, 0, width, height);
 
         for (const e of embers) {
-          e.x += e.vx + Math.sin(frame + e.phase) * 0.1;
-          e.y += e.vy;
+          // Advance life
+          e.life += 1 / e.maxLife;
 
-          if (e.y < -10) {
-            e.y = height + 10;
-            e.x = Math.random() * width;
+          // Respawn when life cycle completes
+          if (e.life >= 1 || e.y < -10) {
+            const next = createEmber(width, height, false);
+            Object.assign(e, next);
+            continue;
           }
+
+          // Horizontal wrap
           if (e.x < -10) e.x = width + 10;
           if (e.x > width + 10) e.x = -10;
 
-          const pulse = 0.7 + 0.3 * Math.sin(frame * 1.6 + e.phase);
+          // Movement
+          e.x += e.vx + Math.sin(frame + e.phase) * 0.12;
+          e.y += e.vy;
+
+          // Alpha = base × life envelope × brightness pulse
+          const envelope = lifeCurve(e.life);
+          const pulse = 0.88 + 0.12 * Math.sin(frame * 1.4 + e.pulsePhase);
+          const alpha = e.baseAlpha * envelope * pulse;
+
+          if (alpha < 0.01) continue;
+
+          // ── Glow pass for prominent particles ──────────────────────
+          if (e.tier === "prominent") {
+            const glowRadius = e.radius * 3;
+            const grd = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, glowRadius);
+            grd.addColorStop(0, `rgba(${e.colorRgb},${(alpha * 0.28).toFixed(3)})`);
+            grd.addColorStop(1, `rgba(${e.colorRgb},0)`);
+            ctx.beginPath();
+            ctx.arc(e.x, e.y, glowRadius, 0, Math.PI * 2);
+            ctx.fillStyle = grd;
+            ctx.fill();
+          }
+
+          // ── Solid ember body ────────────────────────────────────────
           ctx.beginPath();
           ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(198, 162, 98, ${(e.alpha * pulse).toFixed(3)})`;
+          ctx.fillStyle = `rgba(${e.colorRgb},${alpha.toFixed(3)})`;
           ctx.fill();
         }
       }
