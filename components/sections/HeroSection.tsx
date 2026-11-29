@@ -70,7 +70,7 @@ export default function HeroSection() {
             </a>
             <Link
               href="#about"
-              className="group inline-flex h-11 items-center gap-2 font-mono text-xs uppercase tracking-widest text-foreground/70 transition-colors hover:text-primary"
+              className="group inline-flex h-11 items-center gap-2 font-mono text-xs uppercase tracking-widest text-foreground/70 transition-colors duration-200 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <span>Enter the Kingdom</span>
               <ArrowDown className="size-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />

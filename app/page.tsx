@@ -4,18 +4,19 @@ import SkillsSection from "@/components/sections/SkillsSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import ContactSection from "@/components/sections/ContactSection";
 import { KingdomDivider } from "@/components/ui/KingdomOrnament";
+import Reveal from "@/components/motion/Reveal";
 
 export default function Home() {
   return (
     <>
       <HeroSection />
-      <KingdomDivider chapter="Chapter II" />
+      <Reveal threshold={0.25}><KingdomDivider chapter="Chapter II" /></Reveal>
       <AboutSection />
-      <KingdomDivider chapter="Chapter III" />
+      <Reveal threshold={0.25}><KingdomDivider chapter="Chapter III" /></Reveal>
       <SkillsSection />
-      <KingdomDivider chapter="Chapter IV" />
+      <Reveal threshold={0.25}><KingdomDivider chapter="Chapter IV" /></Reveal>
       <ProjectsSection />
-      <KingdomDivider chapter="Chapter V" />
+      <Reveal threshold={0.25}><KingdomDivider chapter="Chapter V" /></Reveal>
       <ContactSection />
     </>
   );

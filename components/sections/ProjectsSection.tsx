@@ -6,6 +6,7 @@ import type { Project } from "@/config/portfolio";
 import { KeyIcon, CrestIcon } from "@/components/icons/MedievalIcons";
 import { EngravedFrame } from "@/components/ui/KingdomOrnament";
 import Reveal from "@/components/motion/Reveal";
+import EmberCanvas from "@/components/motion/EmberCanvas";
 
 /** Clearly-labelled image placeholder — replace with real screenshot when available */
 function ProjectImagePlaceholder({ projectName }: { projectName: string }) {
@@ -64,7 +65,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
   return (
     <Reveal delayMs={index * 100}>
-      <article className="grid gap-8 border border-primary/20 bg-background/82 p-6 backdrop-blur-[2px] sm:p-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12 lg:gap-16">
+      <article className="grid gap-8 border border-primary/20 bg-background/82 p-6 backdrop-blur-[2px] transition-colors duration-300 hover:border-primary/40 hover:shadow-[inset_0_0_20px_rgba(166,139,91,0.05)] sm:p-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12 lg:gap-16">
         {/* ── Left: project screenshot ──────────────────────────── */}
         <div className="flex flex-col gap-4">
           <ProjectMedia project={project} />
@@ -154,7 +155,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit ${project.name} live site (opens in new tab)`}
-                className="group inline-flex items-center gap-2 border border-primary/40 px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                className="group inline-flex items-center gap-2 border border-primary/40 px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-primary transition-[color,background-color,border-color,transform] duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Visit Live Site
                 <ArrowUpRight
@@ -194,6 +195,8 @@ export default function ProjectsSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/30 to-background" />
         {/* Mobile: uniform left veil; desktop: directional fade leaving right side open */}
         <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/60 to-background/20 sm:from-background/85 sm:via-background/45 sm:to-transparent lg:from-background/80 lg:via-background/35 lg:to-transparent" />
+        {/* Ambient drifting embers (desktop-only) */}
+        <EmberCanvas count={8} colorBias="archive" prominentCap={1} />
       </div>
 
       {/* ── Foreground content ───────────────────────────────────── */}
