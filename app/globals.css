@@ -11,38 +11,38 @@
 
 :root {
   /* Kingdom dark palette — always-dark for this release */
-  --background:          #151719;   /* Obsidian */
-  --foreground:          #B9B0A0;   /* Parchment */
+  --background: #151719; /* Obsidian */
+  --foreground: #b9b0a0; /* Parchment */
 
-  --card:                #1c1e20;
-  --card-foreground:     #B9B0A0;
+  --card: #1c1e20;
+  --card-foreground: #b9b0a0;
 
-  --popover:             #1c1e20;
-  --popover-foreground:  #B9B0A0;
+  --popover: #1c1e20;
+  --popover-foreground: #b9b0a0;
 
   /* Antique Gold — primary accent */
-  --primary:             #A68B5B;
-  --primary-foreground:  #151719;
+  --primary: #a68b5b;
+  --primary-foreground: #151719;
 
   /* Dark Stone — secondary surface */
-  --secondary:           #292B29;
-  --secondary-foreground: #B9B0A0;
+  --secondary: #292b29;
+  --secondary-foreground: #b9b0a0;
 
   /* Muted — subdued text and surfaces */
-  --muted:               #232527;
-  --muted-foreground:    #8a8173;
+  --muted: #232527;
+  --muted-foreground: #8a8173;
 
   /* Antique Gold accent */
-  --accent:              #A68B5B;
-  --accent-foreground:   #151719;
+  --accent: #a68b5b;
+  --accent-foreground: #151719;
 
-  --destructive:         oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
 
   /* Borders use subtle warm antique-gold tones */
-  --border:              rgba(166, 139, 91, 0.16);
-  --input:               rgba(166, 139, 91, 0.14);
-  --ring:                rgba(166, 139, 91, 0.45);
+  --border: rgba(166, 139, 91, 0.16);
+  --input: rgba(166, 139, 91, 0.14);
+  --ring: rgba(166, 139, 91, 0.45);
 
   /* Charts — neutral */
   --chart-1: oklch(0.87 0 0);
@@ -52,86 +52,91 @@
   --chart-5: oklch(0.269 0 0);
 
   /* Sidebar */
-  --sidebar:                #1a1c1e;
-  --sidebar-foreground:     #B9B0A0;
-  --sidebar-primary:        #A68B5B;
+  --sidebar: #1a1c1e;
+  --sidebar-foreground: #b9b0a0;
+  --sidebar-primary: #a68b5b;
   --sidebar-primary-foreground: #151719;
-  --sidebar-accent:         #252729;
-  --sidebar-accent-foreground: #B9B0A0;
-  --sidebar-border:         rgba(166, 139, 91, 0.12);
-  --sidebar-ring:           rgba(166, 139, 91, 0.35);
+  --sidebar-accent: #252729;
+  --sidebar-accent-foreground: #b9b0a0;
+  --sidebar-border: rgba(166, 139, 91, 0.12);
+  --sidebar-ring: rgba(166, 139, 91, 0.35);
 
   /* Radius — sharp / restrained */
   --radius: 0.25rem;
 
   /* Shadows */
   --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-  --shadow-xs:  0 1px 3px 0px hsl(0 0% 0% / 0.25);
-  --shadow-sm:  0 1px 3px 0px hsl(0 0% 0% / 0.35), 0 1px 2px -1px hsl(0 0% 0% / 0.35);
-  --shadow:     0 1px 3px 0px hsl(0 0% 0% / 0.35), 0 1px 2px -1px hsl(0 0% 0% / 0.35);
-  --shadow-md:  0 2px 6px 0px hsl(0 0% 0% / 0.4), 0 2px 4px -1px hsl(0 0% 0% / 0.35);
-  --shadow-lg:  0 4px 12px 0px hsl(0 0% 0% / 0.45), 0 4px 6px -1px hsl(0 0% 0% / 0.35);
-  --shadow-xl:  0 10px 20px 0px hsl(0 0% 0% / 0.5), 0 8px 10px -1px hsl(0 0% 0% / 0.35);
+  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  --shadow-sm:
+    0 1px 3px 0px hsl(0 0% 0% / 0.35), 0 1px 2px -1px hsl(0 0% 0% / 0.35);
+  --shadow:
+    0 1px 3px 0px hsl(0 0% 0% / 0.35), 0 1px 2px -1px hsl(0 0% 0% / 0.35);
+  --shadow-md:
+    0 2px 6px 0px hsl(0 0% 0% / 0.4), 0 2px 4px -1px hsl(0 0% 0% / 0.35);
+  --shadow-lg:
+    0 4px 12px 0px hsl(0 0% 0% / 0.45), 0 4px 6px -1px hsl(0 0% 0% / 0.35);
+  --shadow-xl:
+    0 10px 20px 0px hsl(0 0% 0% / 0.5), 0 8px 10px -1px hsl(0 0% 0% / 0.35);
   --shadow-2xl: 0 25px 50px -12px hsl(0 0% 0% / 0.6);
 }
 
 /* Kingdom palette is always dark — keep .dark identical for shadcn compatibility */
 .dark {
-  --background:          #151719;
-  --foreground:          #B9B0A0;
-  --card:                #1c1e20;
-  --card-foreground:     #B9B0A0;
-  --popover:             #1c1e20;
-  --popover-foreground:  #B9B0A0;
-  --primary:             #A68B5B;
-  --primary-foreground:  #151719;
-  --secondary:           #292B29;
-  --secondary-foreground: #B9B0A0;
-  --muted:               #232527;
-  --muted-foreground:    #8a8173;
-  --accent:              #A68B5B;
-  --accent-foreground:   #151719;
-  --destructive:         oklch(0.704 0.191 22.216);
+  --background: #151719;
+  --foreground: #b9b0a0;
+  --card: #1c1e20;
+  --card-foreground: #b9b0a0;
+  --popover: #1c1e20;
+  --popover-foreground: #b9b0a0;
+  --primary: #a68b5b;
+  --primary-foreground: #151719;
+  --secondary: #292b29;
+  --secondary-foreground: #b9b0a0;
+  --muted: #232527;
+  --muted-foreground: #8a8173;
+  --accent: #a68b5b;
+  --accent-foreground: #151719;
+  --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
-  --border:              rgba(166, 139, 91, 0.16);
-  --input:               rgba(166, 139, 91, 0.14);
-  --ring:                rgba(166, 139, 91, 0.45);
+  --border: rgba(166, 139, 91, 0.16);
+  --input: rgba(166, 139, 91, 0.14);
+  --ring: rgba(166, 139, 91, 0.45);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar:                #1a1c1e;
-  --sidebar-foreground:     #B9B0A0;
-  --sidebar-primary:        #A68B5B;
+  --sidebar: #1a1c1e;
+  --sidebar-foreground: #b9b0a0;
+  --sidebar-primary: #a68b5b;
   --sidebar-primary-foreground: #151719;
-  --sidebar-accent:         #252729;
-  --sidebar-accent-foreground: #B9B0A0;
-  --sidebar-border:         rgba(166, 139, 91, 0.12);
-  --sidebar-ring:           rgba(166, 139, 91, 0.35);
+  --sidebar-accent: #252729;
+  --sidebar-accent-foreground: #b9b0a0;
+  --sidebar-border: rgba(166, 139, 91, 0.12);
+  --sidebar-ring: rgba(166, 139, 91, 0.35);
   --radius: 0.25rem;
 }
 
 @theme inline {
-  --color-background:    var(--background);
-  --color-foreground:    var(--foreground);
-  --color-card:          var(--card);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-popover:       var(--popover);
+  --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-primary:       var(--primary);
+  --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary:     var(--secondary);
+  --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted:         var(--muted);
+  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent:        var(--accent);
+  --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive:   var(--destructive);
+  --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-  --color-border:        var(--border);
-  --color-input:         var(--input);
-  --color-ring:          var(--ring);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -146,10 +151,11 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans:    var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono:    var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif:   var(--font-cinzel), 'Cinzel', Georgia, serif;
-  --font-heading: var(--font-cinzel), 'Cinzel', Georgia, serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-cinzel), "Cinzel", Georgia, serif;
+  --font-heading: var(--font-cinzel), "Cinzel", Georgia, serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
 
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
@@ -157,12 +163,12 @@
   --radius-xl: calc(var(--radius) + 6px);
 
   --shadow-2xs: var(--shadow-2xs);
-  --shadow-xs:  var(--shadow-xs);
-  --shadow-sm:  var(--shadow-sm);
-  --shadow:     var(--shadow);
-  --shadow-md:  var(--shadow-md);
-  --shadow-lg:  var(--shadow-lg);
-  --shadow-xl:  var(--shadow-xl);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
 }
 
@@ -178,7 +184,9 @@
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     font-feature-settings: "kern", "liga";
   }
 }
@@ -194,13 +202,19 @@
 
 /* Weathered stone & antique metal surface */
 .kingdom-surface {
-  background: linear-gradient(180deg, rgba(41, 43, 41, 0.35) 0%, rgba(21, 23, 25, 0.75) 100%);
-  box-shadow: inset 0 1px 0 rgba(166, 139, 91, 0.12), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  background: linear-gradient(
+    180deg,
+    rgba(41, 43, 41, 0.35) 0%,
+    rgba(21, 23, 25, 0.75) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(166, 139, 91, 0.12),
+    0 12px 32px -12px rgba(0, 0, 0, 0.55);
 }
 
 /* Fine gold border on the left — section accent motif */
 .kingdom-rule {
-  border-left: 2px solid #A68B5B;
+  border-left: 2px solid #a68b5b;
   padding-left: 0.75rem;
 }
 
@@ -208,7 +222,12 @@
 .kingdom-divider {
   border: none;
   height: 1px;
-  background: linear-gradient(to right, transparent, rgba(166, 139, 91, 0.3), transparent);
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(166, 139, 91, 0.3),
+    transparent
+  );
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -227,25 +246,54 @@
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fog-drift-slow {
-  0%   { transform: translate3d(-4%, 0, 0) scale(1.04); opacity: 0.32; }
-  50%  { transform: translate3d(4%, -1%, 0) scale(1.08); opacity: 0.46; }
-  100% { transform: translate3d(-4%, 0, 0) scale(1.04); opacity: 0.32; }
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1.04);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(4%, -1%, 0) scale(1.08);
+    opacity: 0.46;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1.04);
+    opacity: 0.32;
+  }
 }
 
 @keyframes fog-drift-reverse {
-  0%   { transform: translate3d(3%, 0, 0) scale(1.06); opacity: 0.22; }
-  50%  { transform: translate3d(-3%, 1%, 0) scale(1.02); opacity: 0.36; }
-  100% { transform: translate3d(3%, 0, 0) scale(1.06); opacity: 0.22; }
+  0% {
+    transform: translate3d(3%, 0, 0) scale(1.06);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(-3%, 1%, 0) scale(1.02);
+    opacity: 0.36;
+  }
+  100% {
+    transform: translate3d(3%, 0, 0) scale(1.06);
+    opacity: 0.22;
+  }
 }
 
 @keyframes candle-breathe {
-  0%, 100% { opacity: 0.35; transform: scale(1); }
-  50%      { opacity: 0.58; transform: scale(1.06); }
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(1.06);
+  }
 }
 
 .animate-rise-in {
@@ -268,14 +316,30 @@
   animation: candle-breathe 7s ease-in-out infinite;
 }
 
-.animation-delay-100  { animation-delay: 100ms; }
-.animation-delay-150  { animation-delay: 150ms; }
-.animation-delay-200  { animation-delay: 200ms; }
-.animation-delay-300  { animation-delay: 300ms; }
-.animation-delay-500  { animation-delay: 500ms; }
-.animation-delay-700  { animation-delay: 700ms; }
-.animation-delay-900  { animation-delay: 900ms; }
-.animation-delay-1100 { animation-delay: 1100ms; }
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+.animation-delay-150 {
+  animation-delay: 150ms;
+}
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+.animation-delay-500 {
+  animation-delay: 500ms;
+}
+.animation-delay-700 {
+  animation-delay: 700ms;
+}
+.animation-delay-900 {
+  animation-delay: 900ms;
+}
+.animation-delay-1100 {
+  animation-delay: 1100ms;
+}
 
 /* ═══════════════════════════════════════════════════════════════
    Reduced-motion override

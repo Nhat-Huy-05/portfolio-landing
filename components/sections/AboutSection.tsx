@@ -1,6 +1,10 @@
 import Image from "next/image";
 import { portfolioConfig } from "@/config/portfolio";
-import { CrestIcon, OpenBookIcon, QuillIcon } from "@/components/icons/MedievalIcons";
+import {
+  CrestIcon,
+  OpenBookIcon,
+  QuillIcon,
+} from "@/components/icons/MedievalIcons";
 import { EngravedFrame } from "@/components/ui/KingdomOrnament";
 import Reveal from "@/components/motion/Reveal";
 import EmberCanvas from "@/components/motion/EmberCanvas";
@@ -9,7 +13,13 @@ import EmberCanvas from "@/components/motion/EmberCanvas";
  * PortraitPlaceholder — Deliberately designed medieval stone-and-gold frame
  * ready to be swapped with a real photograph later via `next/image`.
  */
-function PortraitPlaceholder({ name, nickname }: { name: string; nickname: string }) {
+function PortraitPlaceholder({
+  name,
+  nickname,
+}: {
+  name: string;
+  nickname: string;
+}) {
   return (
     <EngravedFrame className="w-full max-w-[15rem]" interactive>
       <div
@@ -59,7 +69,10 @@ export default function AboutSection() {
       className="relative scroll-mt-20 overflow-hidden py-24 sm:py-32"
     >
       {/* ── Full-section Candlelit Study environmental background ── */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none"
+      >
         <Image
           src="/images/about-study.jpg"
           alt=""
@@ -87,10 +100,9 @@ export default function AboutSection() {
             </p>
             <h2
               id="about-heading"
-              className="font-heading text-4xl font-semibold leading-tight tracking-wide text-foreground sm:text-5xl"
+              className="font-heading text-4xl font-semibold leading-tight tracking-wide text-foreground sm:text-5xl md:leading-[1.1]"
             >
-              The One Who{" "}
-              <span className="text-primary">Builds.</span>
+              The One Who <span className="text-primary">Builds.</span>
             </h2>
           </div>
         </Reveal>
@@ -108,17 +120,23 @@ export default function AboutSection() {
               <div className="flex-1 border border-primary/20 bg-background/80 p-5 backdrop-blur-[2px] lg:w-full">
                 <div className="flex flex-col gap-3">
                   {[
-                    { label: "Name", value: `${personal.name} (${personal.nickname})` },
+                    {
+                      label: "Name",
+                      value: `${personal.name} (${personal.nickname})`,
+                    },
                     { label: "Role", value: personal.title },
                     { label: "Status", value: personal.status },
-                    { label: "Direction", value: "Aspiring Full-stack Developer" },
+                    {
+                      label: "Direction",
+                      value: "Aspiring Full-stack Developer",
+                    },
                     { label: "Location", value: personal.location },
                   ].map(({ label, value }) => (
                     <div
                       key={label}
                       className="grid grid-cols-[5.5rem_1fr] gap-2 border-b border-border/60 pb-2 last:border-none last:pb-0"
                     >
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-primary/85">
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-primary/85 md:text-[11px]">
                         {label}
                       </span>
                       <span className="font-mono text-xs text-foreground">
@@ -139,7 +157,7 @@ export default function AboutSection() {
                 {personal.about.paragraphs.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="text-base leading-8 text-foreground/90 sm:text-[1.0625rem]"
+                    className="text-base leading-7 text-foreground/90 sm:text-[1.0625rem] md:leading-8"
                   >
                     {paragraph}
                   </p>
