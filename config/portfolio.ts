@@ -121,46 +121,36 @@ export const portfolioConfig: PortfolioConfig = {
 
   skillCategories: [
     {
-      category: "Core",
-      description: "Foundational web technologies I work with daily.",
+      category: "Core & Frontend",
+      description:
+        "Foundational web technologies and frameworks I work with daily.",
       skills: [
         { name: "HTML", highlight: true },
         { name: "CSS", highlight: true },
         { name: "JavaScript", highlight: true },
         { name: "TypeScript", highlight: true },
-      ],
-    },
-    {
-      category: "Frontend",
-      description: "Frameworks and libraries for building user interfaces.",
-      skills: [
         { name: "React", highlight: true },
         { name: "Next.js", highlight: true },
       ],
     },
     {
-      category: "Styling",
-      description: "Visual design tools and CSS frameworks.",
-      skills: [{ name: "Tailwind CSS", highlight: true }],
-    },
-    {
-      category: "Database",
-      description: "Data storage and management.",
-      skills: [{ name: "MySQL", highlight: true }],
-    },
-    {
-      category: "Development Tools",
-      description: "Tools I use throughout the development workflow.",
+      category: "Styling & UI",
+      description: "Visual design tools, CSS frameworks, and UI/UX knowledge.",
       skills: [
+        { name: "Tailwind CSS", highlight: true },
+        { name: "UI/UX", highlight: true },
+      ],
+    },
+    {
+      category: "Backend & Workflow",
+      description:
+        "Data management and development tools throughout the workflow.",
+      skills: [
+        { name: "MySQL", highlight: true },
         { name: "Git", highlight: true },
         { name: "GitHub", highlight: true },
         { name: "Visual Studio Code" },
       ],
-    },
-    {
-      category: "Design",
-      description: "Design knowledge applied in frontend work.",
-      skills: [{ name: "UI/UX", highlight: true }],
     },
   ],
 

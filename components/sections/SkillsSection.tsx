@@ -14,7 +14,10 @@ export default function SkillsSection() {
       className="relative scroll-mt-20 overflow-hidden py-24 sm:py-32"
     >
       {/* ── Full-section Ancient Armory environmental background ─── */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none"
+      >
         <Image
           src="/images/skills-armory.jpg"
           alt=""
@@ -43,13 +46,13 @@ export default function SkillsSection() {
             </p>
             <h2
               id="skills-heading"
-              className="font-heading text-4xl font-semibold leading-tight tracking-wide text-foreground sm:text-5xl"
+              className="font-heading text-4xl font-semibold leading-tight tracking-wide text-foreground sm:text-5xl md:leading-[1.1]"
             >
-              The{" "}
-              <span className="text-primary">Arsenal.</span>
+              The <span className="text-primary">Arsenal.</span>
             </h2>
             <p className="mt-4 text-sm leading-7 text-foreground/80 sm:text-base">
-              Technologies and tools I work with to bring web products from concept to deployment.
+              Technologies and tools I work with to bring web products from
+              concept to deployment.
             </p>
           </div>
         </Reveal>
@@ -62,9 +65,7 @@ export default function SkillsSection() {
               delayMs={index * 70}
               className="h-full"
             >
-              <article
-                className="group flex h-full flex-col justify-between gap-5 border border-primary/25 bg-background/82 p-6 backdrop-blur-[2px] transition-colors duration-300 hover:border-primary/50"
-              >
+              <article className="group flex h-full flex-col justify-between gap-5 border border-primary/25 bg-background/82 p-6 backdrop-blur-[2px] transition-colors duration-300 hover:border-primary/50">
                 <div>
                   {/* Sculpted antique-metal medallion + category title */}
                   <div className="mb-5 flex items-center gap-3.5">
@@ -72,16 +73,19 @@ export default function SkillsSection() {
                       aria-hidden="true"
                       className="flex size-12 shrink-0 items-center justify-center border border-primary/35 bg-card/90 text-primary shadow-[inset_0_0_12px_rgba(166,139,91,0.12)] transition-all duration-300 group-hover:border-primary/70 group-hover:shadow-[inset_0_0_16px_rgba(166,139,91,0.22)]"
                     >
-                      <SkillCategoryIcon category={category.category} className="size-6" />
+                      <SkillCategoryIcon
+                        category={category.category}
+                        className="size-6"
+                      />
                     </span>
                     <div>
                       <p
                         aria-hidden="true"
-                        className="font-mono text-[10px] uppercase tracking-widest text-primary/85"
+                        className="font-mono text-[10px] uppercase tracking-widest text-primary/85 md:text-[11px]"
                       >
                         0{index + 1}
                       </p>
-                      <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-foreground">
+                      <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-foreground md:text-base">
                         {category.category}
                       </h3>
                     </div>

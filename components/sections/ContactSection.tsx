@@ -18,7 +18,10 @@ export default function ContactSection() {
       className="relative scroll-mt-20 overflow-hidden py-28 sm:py-36"
     >
       {/* ── Full-section Watchtower & Raven environmental background ── */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none"
+      >
         <Image
           src="/images/contact-raven.jpg"
           alt=""
@@ -55,11 +58,11 @@ export default function ContactSection() {
 
             <h2
               id="contact-heading"
-              className="font-heading text-5xl font-semibold leading-tight tracking-wide text-foreground sm:text-6xl"
+              className="font-heading text-4xl font-semibold leading-tight tracking-wide text-foreground sm:text-5xl md:leading-[1.1]"
             >
               {contact.title}
             </h2>
-            <p className="mt-5 text-base leading-7 text-foreground/85">
+            <p className="mt-5 text-base leading-7 text-foreground/85 md:leading-8">
               {contact.subtitle}
             </p>
 
@@ -70,7 +73,7 @@ export default function ContactSection() {
                 aria-label={`Send email to ${contact.email}`}
                 className={cn(
                   buttonVariants({ size: "lg" }),
-                  "group h-12 gap-3 rounded-none border border-primary/45 px-6 font-mono text-xs uppercase tracking-widest transition-all duration-300 hover:shadow-[0_0_24px_-6px_rgba(166,139,91,0.45)]"
+                  "group h-12 gap-3 rounded-none border border-primary/45 px-6 font-mono text-xs uppercase tracking-widest transition-all duration-300 hover:shadow-[0_0_24px_-6px_rgba(166,139,91,0.45)]",
                 )}
               >
                 <Mail className="size-4" aria-hidden="true" />
@@ -84,11 +87,18 @@ export default function ContactSection() {
           </Reveal>
 
           <Reveal delayMs={100}>
-            <div className="kingdom-divider my-9" role="separator" aria-hidden="true" />
+            <div
+              className="kingdom-divider my-9"
+              role="separator"
+              aria-hidden="true"
+            />
 
             {/* Social links + location */}
             <div className="flex flex-wrap items-center justify-between gap-6">
-              <nav aria-label="Social links" className="flex flex-wrap items-center gap-4">
+              <nav
+                aria-label="Social links"
+                className="flex flex-wrap items-center gap-4"
+              >
                 {contact.social.map((link) => (
                   <Link
                     key={link.href}
@@ -108,7 +118,10 @@ export default function ContactSection() {
               </nav>
 
               <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-foreground/75">
-                <MapPin className="size-3.5 text-primary/80" aria-hidden="true" />
+                <MapPin
+                  className="size-3.5 text-primary/80"
+                  aria-hidden="true"
+                />
                 {contact.location}
               </p>
             </div>

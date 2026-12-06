@@ -46,7 +46,12 @@ function ProjectMedia({ project }: { project: Project }) {
 
   return (
     <EngravedFrame interactive className="p-0">
-      <div className="relative aspect-video w-full overflow-hidden bg-[#0f1113]">
+      <div className="group/image relative aspect-video w-full overflow-hidden bg-[#0f1113]">
+        {/* Dark atmospheric overlay — clears on hover */}
+        <div
+          className="absolute inset-0 z-10 bg-black/35 transition-opacity duration-500 group-hover/image:opacity-0"
+          aria-hidden="true"
+        />
         <Image
           src={project.imageSrc}
           alt={project.imageAlt ?? `${project.name} application screenshot`}
@@ -71,7 +76,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <ProjectMedia project={project} />
 
           {/* Quick meta under image */}
-          <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+          <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-widest text-muted-foreground md:text-[11px]">
             <span>
               {project.type === "team" ? "Team Project" : "Personal Project"}
             </span>
@@ -97,7 +102,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </ul>
           {project.techUnverified && (
             <p className="font-mono text-[9px] uppercase tracking-wide text-muted-foreground/65">
-              * Technology list provided by developer, not independently verified against repository.
+              * Technology list provided by developer, not independently
+              verified against repository.
             </p>
           )}
         </div>
@@ -112,7 +118,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <KeyIcon className="size-4 text-primary/85" />
             <span>Quest {ordinal}</span>
           </p>
-          <h3 className="font-heading text-3xl font-semibold tracking-wide text-foreground sm:text-4xl">
+          <h3 className="font-heading text-2xl font-semibold tracking-wide text-foreground sm:text-3xl md:text-3xl">
             {project.name}
           </h3>
           <p className="mt-1 font-mono text-sm uppercase tracking-widest text-muted-foreground">
@@ -120,14 +126,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </p>
 
           {/* Description */}
-          <p className="mt-6 text-sm leading-7 text-foreground/80 sm:text-base sm:leading-8">
+          <p className="mt-6 text-sm leading-6 text-foreground/80 sm:text-base md:leading-7">
             {project.description}
           </p>
 
           {/* Responsibilities */}
           {project.responsibilities && project.responsibilities.length > 0 && (
             <div className="mt-6">
-              <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-primary/80">
+              <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-primary/80 md:text-[11px]">
                 My contributions
               </p>
               <ul className="flex flex-col gap-2">
@@ -181,7 +187,10 @@ export default function ProjectsSection() {
       className="relative scroll-mt-20 overflow-hidden py-24 sm:py-32"
     >
       {/* ── Full-section Ancient Archive environmental background ── */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none"
+      >
         <Image
           src="/images/projects-archive.jpg"
           alt=""
@@ -209,13 +218,13 @@ export default function ProjectsSection() {
             </p>
             <h2
               id="projects-heading"
-              className="font-heading text-4xl font-semibold leading-tight tracking-wide text-foreground sm:text-5xl"
+              className="font-heading text-4xl font-semibold leading-tight tracking-wide text-foreground sm:text-5xl md:leading-[1.1]"
             >
-              Featured{" "}
-              <span className="text-primary">Work.</span>
+              Completed <span className="text-primary">Quests.</span>
             </h2>
             <p className="mt-4 text-sm leading-7 text-foreground/85 sm:text-base">
-              Real projects built with real technologies. Descriptions and technology lists reflect my direct contributions and knowledge.
+              Real projects built with real technologies. Descriptions and
+              technology lists reflect my direct contributions and knowledge.
             </p>
           </div>
         </Reveal>
